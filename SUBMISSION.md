@@ -53,7 +53,14 @@ uv run pytest -v
 
 ---
 
-## 4. Tech Stack
+## 4. Video Demo Walkthrough
+* **Direct Video Player (GitHub):** [Watch flagsmith_lens_demo.mp4 on GitHub](https://github.com/preethams22112008-stack/flagsmith-lens/blob/main/flagsmith_lens_demo.mp4)
+* **Raw Video Download / Stream:** [flagsmith_lens_demo.mp4](https://github.com/preethams22112008-stack/flagsmith-lens/raw/main/flagsmith_lens_demo.mp4)
+* **Duration:** 1 minute 45 seconds (Full 1080p with neural voiceover narration)
+
+---
+
+## 5. Tech Stack
 - **Language:** Python 3.12
 - **TUI Framework:** Textual & Rich
 - **CLI Framework:** Typer
