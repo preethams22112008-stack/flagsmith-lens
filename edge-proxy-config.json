@@ -1,0 +1,18 @@
+{
+  "environment_key_pairs": [
+    {
+      "server_side_key": "ser.dev_srv_key_456",
+      "client_side_key": "ser.dev_environment_key_sample_123"
+    }
+  ],
+  "api_url": "http://flagsmith:8000/api/v1",
+  "api_poll_frequency_seconds": 10,
+  "api_poll_timeout_seconds": 5,
+  "allow_origins": [
+    "*"
+  ],
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8000
+  }
+}
