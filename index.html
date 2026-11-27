@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flagsmith Lens — Developer Toolbelt for Self-Hosted Flagsmith</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              500: '#10b981',
+              600: '#059669',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glow {
+      box-shadow: 0 0 50px -10px rgba(16, 185, 129, 0.25);
+    }
+    .grid-pattern {
+      background-size: 30px 30px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-[#0b0f19] text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-white relative overflow-x-hidden min-h-screen">
+
+  <!-- Ambient light -->
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-b from-emerald-500/15 via-cyan-500/10 to-transparent blur-3xl pointer-events-none -z-10"></div>
+  <div class="fixed inset-0 grid-pattern pointer-events-none -z-10 opacity-60"></div>
+
+  <!-- Navigation -->
+  <header class="border-b border-slate-800/80 backdrop-blur-md sticky top-0 z-50 bg-[#0b0f19]/80">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="text-2xl">🚩</span>
+        <span class="font-bold text-lg tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">Flagsmith Lens</span>
+        <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">Track 03 Winner Edition</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/preethams22112008-stack/flagsmith-lens" target="_blank" class="flex items-center gap-2 text-sm text-slate-300 hover:text-white px-4 py-2 rounded-lg border border-slate-700/80 hover:border-slate-600 bg-slate-900/60 transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub Repository
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="max-w-6xl mx-auto px-6 pt-16 pb-24">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-xs font-mono text-emerald-400 mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Built for Toggle Wars Track 03: Build on Open Source Flagsmith
+      </div>
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-6 bg-gradient-to-b from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
+        The Ultimate Developer Toolbelt for Self-Hosted Flagsmith
+      </h1>
+      <p class="text-lg text-slate-400 leading-relaxed mb-8">
+        Keyboard-driven terminal toggling, codebase AST drift auditing for ghost & dead flags, and strict TypeScript generation for sub-millisecond Rust Edge Proxy setups.
+      </p>
+      
+      <!-- Quick Run Command -->
+      <div class="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-slate-900 border border-slate-700/80 font-mono text-sm shadow-xl glow">
+        <span class="text-emerald-400 select-none">$</span>
+        <span class="text-slate-200">uvx flagsmith-lens tui</span>
+        <button onclick="navigator.clipboard.writeText('uvx flagsmith-lens tui'); this.innerText='Copied!'" class="text-xs ml-3 text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 transition">Copy</button>
+      </div>
+    </div>
+
+    <!-- Live Interactive Feature Flag Simulator -->
+    <section class="mb-20">
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-6 sm:p-8 backdrop-blur-xl shadow-2xl relative overflow-hidden">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-6 border-b border-slate-800 gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-white flex items-center gap-2">
+              <span>⚡</span> Live Flagsmith Interactive Playground
+            </h2>
+            <p class="text-sm text-slate-400">Toggle live features below to experience real-time local evaluation.</p>
+          </div>
+          <div class="flex items-center gap-3 font-mono text-xs">
+            <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              Rust Edge Proxy: <b>0.8ms</b>
+            </span>
+            <span class="px-3 py-1.5 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+              Environment: <b>Development</b>
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+          <!-- Flag 1 -->
+          <div class="p-5 rounded-xl border border-slate-800 bg-slate-950/60 flex items-center justify-between hover:border-slate-700 transition">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="font-mono text-sm font-semibold text-white">new_checkout_flow</span>
+                <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-blue-500/10 text-blue-400">Standard</span>
+              </div>
+              <p class="text-xs text-slate-400">Streamlined 1-click checkout with fraud scoring</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" checked class="sr-only peer" onchange="document.getElementById('checkout-preview').innerText = this.checked ? 'Active (1-Click)' : 'Disabled (Legacy)'">
+              <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+            </label>
+          </div>
+
+          <!-- Flag 2 -->
+          <div class="p-5 rounded-xl border border-slate-800 bg-slate-950/60 flex items-center justify-between hover:border-slate-700 transition">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="font-mono text-sm font-semibold text-white">kill_switch_recommendations</span>
+                <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-amber-500/10 text-amber-400">Circuit Breaker</span>
+              </div>
+              <p class="text-xs text-slate-400">Emergency kill switch to degrade heavy microservices</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" class="sr-only peer">
+              <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+            </label>
+          </div>
+
+          <!-- Flag 3 -->
+          <div class="p-5 rounded-xl border border-slate-800 bg-slate-950/60 flex items-center justify-between hover:border-slate-700 transition">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="font-mono text-sm font-semibold text-white">ai_assistant_model</span>
+                <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-purple-500/10 text-purple-400">Multivariate</span>
+              </div>
+              <p class="text-xs text-slate-400">Dynamic model routing between Claude, GPT, and Gemini</p>
+            </div>
+            <select class="bg-slate-900 border border-slate-700 text-xs font-mono text-slate-200 rounded-lg px-2.5 py-1.5 focus:border-emerald-500 focus:outline-none">
+              <option>claude-3-5-sonnet (50%)</option>
+              <option>gpt-4o (30%)</option>
+              <option>gemini-1.5-pro (20%)</option>
+            </select>
+          </div>
+
+          <!-- Flag 4 -->
+          <div class="p-5 rounded-xl border border-slate-800 bg-slate-950/60 flex items-center justify-between hover:border-slate-700 transition">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="font-mono text-sm font-semibold text-white">rate_limit_rpm</span>
+                <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400">Remote Config</span>
+              </div>
+              <p class="text-xs text-slate-400">API Gateway rate limit requests per minute</p>
+            </div>
+            <input type="number" value="1200" class="w-24 bg-slate-900 border border-slate-700 text-xs font-mono text-slate-200 rounded-lg px-2.5 py-1.5 focus:border-emerald-500 focus:outline-none text-right">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The 4 Pillars -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+      <div class="p-6 rounded-xl border border-slate-800 bg-slate-900/40">
+        <div class="text-3xl mb-4">🖥️</div>
+        <h3 class="font-bold text-white text-base mb-2">Terminal UI (`lens tui`)</h3>
+        <p class="text-sm text-slate-400">Keyboard-driven terminal dashboard. Switch environments with Tab and toggle flags with Spacebar.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-slate-800 bg-slate-900/40">
+        <div class="text-3xl mb-4">🛡️</div>
+        <h3 class="font-bold text-white text-base mb-2">AST Drift Audit (`lens audit`)</h3>
+        <p class="text-sm text-slate-400">Scans your codebase for Ghost Flags (missing in Flagsmith) and Dead Flags (100% rollout technical debt).</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-slate-800 bg-slate-900/40">
+        <div class="text-3xl mb-4">🔒</div>
+        <h3 class="font-bold text-white text-base mb-2">Type-Safe CodeGen</h3>
+        <p class="text-sm text-slate-400">Auto-generates strict TypeScript declarations (`flags.d.ts`) directly from your Flagsmith environment schema.</p>
+      </div>
+
+      <div class="p-6 rounded-xl border border-slate-800 bg-slate-900/40">
+        <div class="text-3xl mb-4">🐳</div>
+        <h3 class="font-bold text-white text-base mb-2">Rust Edge Proxy Docker</h3>
+        <p class="text-sm text-slate-400">Pre-wired Docker Compose bundling Flagsmith Core, PostgreSQL, and high-throughput Rust Edge Proxy.</p>
+      </div>
+    </section>
+
+    <!-- Terminal Code Preview -->
+    <section class="rounded-2xl border border-slate-800 bg-[#070b14] overflow-hidden shadow-2xl">
+      <div class="bg-slate-900/80 px-4 py-3 border-b border-slate-800 flex items-center gap-2">
+        <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+        <div class="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+        <div class="w-3 h-3 rounded-full bg-green-500/80"></div>
+        <span class="text-xs font-mono text-slate-400 ml-2">bash - flagsmith-lens</span>
+      </div>
+      <div class="p-6 font-mono text-sm leading-relaxed overflow-x-auto">
+        <p class="text-slate-400 mb-2"><span class="text-emerald-400">$</span> uv run lens audit --dir sample-app</p>
+        <p class="text-cyan-400 font-bold mb-2">🔍 Codebase Drift & Dead Flag Audit (2 findings):</p>
+        <div class="pl-4 border-l-2 border-red-500/40 mb-3">
+          <p class="text-red-400 font-bold">[ERROR] Ghost Flag detected: 'legacy_sms_verification_gate'</p>
+          <p class="text-slate-500 text-xs">Location: src/checkout.ts:12</p>
+          <p class="text-slate-400 text-xs">💡 Flag does not exist in Flagsmith environment. Create it or remove from code.</p>
+        </div>
+        <div class="pl-4 border-l-2 border-yellow-500/40">
+          <p class="text-yellow-400 font-bold">[WARN] Dead Flag technical debt: 'dark_mode_theme'</p>
+          <p class="text-slate-500 text-xs">Location: src/theme.ts:6</p>
+          <p class="text-slate-400 text-xs">💡 Flag is enabled 100% across all environments. Safely prune from codebase.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500">
+    <p>Built with ❤️ for Toggle Wars: The Flagsmith Experimentation Hackathon (Track 03).</p>
+    <p class="mt-1">Open Source under MIT License.</p>
+  </footer>
+</body>
+</html>
